@@ -1,0 +1,30 @@
+
+
+$env:Path = "C:\Program Files\maven\apache-maven-3.9.12\bin;C:\Program Files\Java\jdk-24.0.2\bin;C:\Windows\system32;C:\Windows"
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-24.0.2"
+$env:Path += ";C:\Program Files\Docker\Docker\resources\bin;C:\ProgramData\DockerDesktop\version-bin"
+
+# Final Verification
+mvn -version
+
+
+# 1. Stop the current containers
+docker compose down
+
+# 2. Delete the old build files and create a fresh JAR
+mvn clean package -DskipTests
+
+# 3. Rebuild the Docker image WITHOUT using old cached layers
+docker build --no-cache -t resume-evaluator-app .
+
+# 4. Start everything back up
+docker compose up -d
+
+
+mvn clean package -DskipTests
+docker compose up -d --build
+
+
+mvn test -Dtest=ResumeUITest
+
+http://localhost:8080/api/resumes/ui

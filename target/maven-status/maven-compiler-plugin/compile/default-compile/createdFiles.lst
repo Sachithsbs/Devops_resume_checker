@@ -1,0 +1,5 @@
+com\resume\evaluator\controller\ResumeController.class
+com\resume\evaluator\repository\ResumeRepository.class
+com\resume\evaluator\service\ResumeService.class
+com\resume\evaluator\EvaluatorApplication.class
+com\resume\evaluator\model\Resume.class
